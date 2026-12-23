@@ -1,0 +1,41 @@
+:root {
+  color-scheme: light dark;
+  --muted: light-dark(#5d6475, #a9adbb);
+  --line: light-dark(#d9dce5, #44464f);
+  --accent: #4f46e5;
+  --error: light-dark(#b3261e, #ffb4ab);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; font: 14px/1.5 system-ui, sans-serif; }
+header { display: flex; align-items: center; gap: 12px; }
+h1 { margin: 0; font-size: 22px; }
+h2 { margin: 0 0 4px; font-size: 17px; }
+h3 { margin: 0 0 12px; font-size: 15px; }
+section { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); }
+.muted { margin: 0 0 16px; color: var(--muted); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+label { display: block; font-weight: 600; }
+label input, label select, label textarea { display: block; width: 100%; margin-top: 4px; font-weight: 400; }
+input, select, textarea, button { font: inherit; padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; }
+textarea { font-family: ui-monospace, monospace; font-size: 13px; resize: vertical; }
+.check { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-weight: 400; }
+.check input { width: auto; margin: 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+button { cursor: pointer; }
+button:disabled { opacity: .6; cursor: default; }
+.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+[role="status"] { min-height: 1.5em; margin: 12px 0; overflow-wrap: anywhere; }
+[role="status"].error { color: var(--error); }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+caption { padding-bottom: 6px; text-align: left; font-weight: 600; }
+th, td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: left; }
+td:nth-child(1), td:nth-child(4) { font-family: ui-monospace, monospace; font-size: 13px; }
+th:last-child, td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+#local-list { margin: 0; padding: 0; list-style: none; }
+#local-list li { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+#local-list .name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+#preset-form { margin-top: 16px; padding: 16px; border: 1px solid var(--line); border-radius: 8px; }
+#preset-form > label { margin-top: 14px; }
+#preset-form .muted { margin: 8px 0 0; }

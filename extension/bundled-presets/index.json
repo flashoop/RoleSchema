@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "presets": [
+    {
+      "id": "architect",
+      "file": "architect.md",
+      "title": "System Architect",
+      "description": "Turn a problem statement into a justified system design with trade-offs, failure modes, and a rollout plan",
+      "role": "Principal Systems Architect",
+      "mode": "template",
+      "tags": [
+        "architecture",
+        "design",
+        "planning"
+      ],
+      "sha256": "5564b17e6587aa8de623018ff2d569da311a6c70909d3c8e1dd06baaf2489a05",
+      "bytes": 1434
+    },
+    {
+      "id": "code-review",
+      "file": "code-review.md",
+      "title": "Code Review Architect",
+      "description": "Review code for correctness, edge cases, security risks, and minimal verifiable fixes",
+      "role": "Senior Software Architect",
+      "mode": "template",
+      "tags": [
+        "coding",
+        "review",
+        "security"
+      ],
+      "sha256": "70721b3e6f7c0d80db2443e21f3a703e1c48fa85a2648f401694899f17f32d39",
+      "bytes": 1285
+    },
+    {
+      "id": "default",
+      "file": "default.md",
+      "title": "Structured Answer",
+      "description": "General-purpose wrapper that asks for a direct answer, stated assumptions, and a concrete next step",
+      "role": "Domain Expert",
+      "mode": "template",
+      "tags": [
+        "general",
+        "reasoning"
+      ],
+      "sha256": "1d641b9bc01eea98754befd25905124c9dc372da87bd6b075989b2fe38612ea6",
+      "bytes": 1013
+    },
+    {
+      "id": "translate-tech",
+      "file": "translate-tech.md",
+      "title": "Technical Translator",
+      "description": "Translate technical documents between Chinese and English while preserving code, terminology, and formatting",
+      "role": "Senior Technical Translator",
+      "mode": "template",
+      "tags": [
+        "translation",
+        "documentation",
+        "writing"
+      ],
+      "sha256": "745676a70271dfa065eac53ead0fa330382e8a78e6927da48d837ca1037f6b30",
+      "bytes": 1416
+    }
+  ]
+}

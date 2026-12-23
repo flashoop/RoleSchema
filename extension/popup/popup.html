@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>RoleSchema</title>
+    <link rel="stylesheet" href="popup.css">
+    <script type="module" src="popup.js"></script>
+  </head>
+  <body>
+    <header>
+      <img src="../icons/icon-48.png" alt="" width="24" height="24">
+      <h1>RoleSchema</h1>
+      <label class="switch"><input type="checkbox" id="enabled"> Enabled</label>
+    </header>
+    <main>
+      <label class="field" for="platform">Platform / Model</label>
+      <select id="platform"></select>
+      <label class="field" for="preset">Default preset</label>
+      <select id="preset"></select>
+      <p id="preset-description" class="muted"></p>
+      <label class="switch"><input type="checkbox" id="auto"> Replace automatically on send</label>
+      <dl>
+        <dt>Source</dt><dd id="source"></dd>
+        <dt>Last checked</dt><dd id="last-checked"></dd>
+        <dt>Presets</dt><dd id="count"></dd>
+      </dl>
+      <p id="status" role="status"></p>
+    </main>
+    <footer>
+      <button type="button" id="sync" class="primary">Sync GitHub now</button>
+      <button type="button" id="open-options">Open settings</button>
+    </footer>
+  </body>
+</html>

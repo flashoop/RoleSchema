@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RoleSchema settings</title>
+    <link rel="stylesheet" href="options.css">
+    <script type="module" src="options.js"></script>
+  </head>
+  <body>
+    <header>
+      <img src="../icons/icon-48.png" alt="" width="32" height="32">
+      <h1>RoleSchema settings</h1>
+    </header>
+
+    <section aria-labelledby="platform-heading">
+      <h2 id="platform-heading">Platform / Model</h2>
+      <p class="muted">The site where RoleSchema is active. Changes apply to open tabs immediately.</p>
+      <select id="platform" aria-labelledby="platform-heading"></select>
+      <p id="platform-status" role="status"></p>
+    </section>
+
+    <section aria-labelledby="source-heading">
+      <h2 id="source-heading">Preset source</h2>
+      <p class="muted">
+        Presets are read from <code>presets/index.json</code> in a public GitHub repository.
+        Your prompts never leave the browser through this extension.
+      </p>
+      <form id="settings-form">
+        <div class="grid">
+          <label>GitHub repository
+            <input id="repo" required spellcheck="false" autocomplete="off" placeholder="owner/repo">
+          </label>
+          <label>Branch, tag or commit SHA
+            <input id="ref" required spellcheck="false" autocomplete="off" placeholder="main">
+          </label>
+          <label>Sync interval (seconds)
+            <input id="ttl" type="number" min="60" max="604800" step="1" required>
+          </label>
+          <label>Maximum prompt characters (0 = no limit)
+            <input id="max-chars" type="number" min="0" step="1" required>
+          </label>
+        </div>
+        <label class="check"><input id="auto-sync" type="checkbox"> Check for updates in the background</label>
+        <div class="actions">
+          <button type="submit" id="save-sync" class="primary">Save and sync now</button>
+          <button type="button" id="sync">Sync now</button>
+        </div>
+      </form>
+      <p id="sync-status" role="status"></p>
+      <div class="table-wrap">
+        <table>
+          <caption>Active presets</caption>
+          <thead>
+            <tr>
+              <th scope="col">ID</th><th scope="col">Source</th><th scope="col">Mode</th>
+              <th scope="col">SHA-256</th><th scope="col">Bytes</th>
+            </tr>
+          </thead>
+          <tbody id="preset-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="local-heading">
+      <h2 id="local-heading">Private local presets</h2>
+      <p class="muted">
+        Stored only in this browser. A local preset overrides a GitHub or bundled preset with the same ID.
+      </p>
+      <ul id="local-list"></ul>
+      <div class="actions">
+        <button type="button" id="new-preset">New preset</button>
+        <button type="button" id="import">Import JSON</button>
+        <button type="button" id="export">Export JSON</button>
+        <input type="file" id="import-file" accept="application/json,.json" hidden>
+      </div>
+      <p id="local-status" role="status"></p>
+
+      <form id="preset-form" hidden>
+        <h3 id="preset-form-title"></h3>
+        <div class="grid">
+          <label>ID
+            <input id="preset-id" required maxlength="64" pattern="[a-z0-9][a-z0-9_\-]{0,63}"
+              title="Lowercase letters, digits, - and _" spellcheck="false" autocomplete="off">
+          </label>
+          <label>Title
+            <input id="preset-title" required maxlength="80" autocomplete="off">
+          </label>
+          <label>Description
+            <input id="preset-description" maxlength="240" autocomplete="off">
+          </label>
+          <label>Mode
+            <select id="preset-mode"></select>
+          </label>
+        </div>
+        <label>Body
+          <textarea id="preset-body" required rows="12" spellcheck="false"></textarea>
+        </label>
+        <p class="muted">
+          In template mode, <code>{{original}}</code> marks where your prompt goes. Without it, the
+          body is added after your prompt.
+        </p>
+        <div class="actions">
+          <button type="submit" class="primary">Save preset</button>
+          <button type="button" id="cancel-preset">Cancel</button>
+        </div>
+      </form>
+    </section>
+  </body>
+</html>

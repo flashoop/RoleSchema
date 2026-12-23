@@ -1,0 +1,21 @@
+{
+  "name": "roleschema",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Reusable role presets and a zero-build browser extension that applies them to ChatGPT, Gemini and DeepSeek prompts locally.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/flashoop/RoleSchema.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "icons": "node scripts/generate-icons.mjs",
+    "presets:index": "node scripts/build-presets-index.mjs",
+    "presets:check": "node scripts/build-presets-index.mjs --check",
+    "test": "node --test \"extension/test/*.test.mjs\""
+  }
+}

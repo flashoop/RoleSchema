@@ -1,0 +1,3 @@
+# Preset hashes are computed over raw bytes, so line endings must never vary by platform.
+* text=auto eol=lf
+*.png binary

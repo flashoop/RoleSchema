@@ -1,0 +1,15 @@
+node_modules/
+coverage/
+dist/
+*.log
+*.tmp
+*.crx
+*.pem
+*.zip
+.env
+.env.*
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.claude/
